@@ -11,7 +11,7 @@ service cloud.firestore {
   }
   match /channels/{id}{
    allow read: if resource.data.visibility == 'public' || (signedIn() && resource.data.ownerId == request.auth.uid);
-   allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid;
+   allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid\n    && request.resource.data.subscriberCount == 0 && request.resource.data.visibility == 'public';
    allow update: if signedIn() && resource.data.ownerId == request.auth.uid
     && request.resource.data.ownerId == resource.data.ownerId
     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','description','avatarURL','bannerURL']);
@@ -42,9 +42,9 @@ service cloud.firestore {
    allow delete: if signedIn() && resource.data.subscriberId == request.auth.uid;
    allow update: if false;
   }
-  match /likes/{id}{
+  match /likes/{likeId}{
    allow read: if signedIn();
-   allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+   allow create: if signedIn() && request.resource.data.userId == request.auth.uid\n    && likeId == request.resource.data.videoId + '_' + request.auth.uid\n    && request.resource.data.reaction in ['like','dislike'];
    allow delete: if signedIn() && resource.data.userId == request.auth.uid;
    allow update: if false;
   }
