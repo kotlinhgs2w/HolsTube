@@ -16,14 +16,15 @@
     "@capacitor/app": "^7.0.2",
     "@capacitor/core": "^7.4.3",
     "@capacitor/status-bar": "^7.0.2",
+    "@capacitor/splash-screen": "^7.0.2",
+    "@supabase/supabase-js": "^2.57.4",
     "firebase": "^12.6.0",
+    "firebase-admin": "^13.6.0",
     "framer-motion": "^12.23.24",
     "lucide-react": "^0.554.0",
     "next": "^15.5.6",
     "react": "^19.1.1",
-    "react-dom": "^19.1.1",
-    "@capacitor/splash-screen": "^7.0.2",
-    "firebase-admin": "^13.6.0"
+    "react-dom": "^19.1.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
