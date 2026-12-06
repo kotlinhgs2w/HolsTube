@@ -6,16 +6,18 @@ import { getDownloadURL, ref, uploadBytesResumable, type UploadTask } from "fire
 import { ArrowLeft, FileVideo, UploadCloud } from "lucide-react";
 import Link from "next/link";
 import { auth, db, storage } from "@/lib/firebase/client";
+import { useHolsAuth } from "@/app/providers";
 
 export default function UploadPage(){
+ const {user}=useHolsAuth();
  const [file,setFile]=useState<File|null>(null); const [title,setTitle]=useState(""); const [description,setDescription]=useState(""); const [visibility,setVisibility]=useState("public"); const [progress,setProgress]=useState(0); const [busy,setBusy]=useState(false); const [error,setError]=useState(""); const taskRef=useRef<UploadTask|null>(null);
  async function publish(){
   setError(""); if(!file||!title.trim()){setError("Choose a video and enter a title.");return;}
-  if(!auth?.currentUser||!db||!storage){setError("Sign in and configure Firebase before uploading.");return;}
+  if(!user||!db||!storage){setError("Sign in and configure Firebase before uploading.");return;}
   if(!["video/mp4","video/webm"].includes(file.type)||file.size>2*1024*1024*1024){setError("Only MP4/WebM videos up to 2 GB are accepted.");return;}
   setBusy(true);
   try{
-   const uid=auth.currentUser.uid; const channelSnap=await getDoc(doc(db,"channels",uid));
+   const uid=user.uid; const channelSnap=await getDoc(doc(db,"channels",uid));
    if(!channelSnap.exists())throw new Error("Your channel is not ready. Sign out and sign in again.");
    const task=uploadBytesResumable(ref(storage,"videos/"+uid+"/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_")),file,{contentType:file.type}); taskRef.current=task;
    const url=await new Promise<string>((resolve,reject)=>{task.on("state_changed",s=>setProgress(Math.round(s.bytesTransferred/s.totalBytes*100)),reject,async()=>resolve(await getDownloadURL(task.snapshot.ref)));});
