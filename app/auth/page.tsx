@@ -10,7 +10,7 @@ export default function AuthPage(){
  const [mode,setMode]=useState<"login"|"register">("login");
  const [name,setName]=useState(""); const [email,setEmail]=useState(""); const [password,setPassword]=useState("");
  const [error,setError]=useState(""); const [busy,setBusy]=useState(false); const [notice,setNotice]=useState("");
- async function finish(user:User){
+ async function finish(user:User,redirect=true){
    if(!db)return;
    await setDoc(doc(db,"users",user.uid),{displayName:user.displayName||name||"HolsTube creator",photoURL:user.photoURL||null,createdAt:serverTimestamp(),settings:{theme:"system",autoplay:true}},{merge:true});
    await setDoc(doc(db,"channels",user.uid),{ownerId:user.uid,name:user.displayName||name||"My channel",description:"",avatarURL:user.photoURL||null,bannerURL:null,subscriberCount:0,visibility:"public",createdAt:serverTimestamp()},{merge:true});
