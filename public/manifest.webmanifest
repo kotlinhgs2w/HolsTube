@@ -1,0 +1,10 @@
+{
+  "name": "HolsTube",
+  "short_name": "HolsTube",
+  "description": "A new home for videos and creators.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08060F",
+  "theme_color": "#08060F",
+  "icons": [{ "src": "/branding/holstube-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
