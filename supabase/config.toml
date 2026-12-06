@@ -1,0 +1,4 @@
+project_id = "holstube"
+
+[functions.sign-upload]
+verify_jwt = false
