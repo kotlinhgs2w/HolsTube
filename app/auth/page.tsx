@@ -38,7 +38,9 @@ export default function AuthPage() {
 
   async function finish(user: User) {
     if (!db) return;
-    const profile = Promise.all([
+    // Keep profile/channel provisioning in the background so a slow Firestore
+    // response never delays a successful sign-in or navigation.
+    void Promise.all([
       setDoc(doc(db, "users", user.uid), {
         displayName: user.displayName || name.trim() || "HolsTube creator",
         photoURL: user.photoURL || null,
@@ -55,14 +57,9 @@ export default function AuthPage() {
         visibility: "public",
         createdAt: serverTimestamp(),
       }, { merge: true }),
-    ]);
-    // Authentication must not be held hostage by a slow profile write.
-    await Promise.race([
-      profile.catch((reason) => {
-        console.warn("HolsTube profile sync failed:", reason);
-      }),
-      new Promise<void>((resolve) => window.setTimeout(resolve, 3500)),
-    ]);
+    ]).catch((reason) => {
+      console.warn("HolsTube profile sync failed:", reason);
+    });
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
