@@ -39,7 +39,8 @@ service cloud.firestore {
   match /subscriptions/{id}{
    allow read: if signedIn();
    allow create: if signedIn() && request.resource.data.subscriberId == request.auth.uid
-    && request.resource.data.channelId is string && request.resource.data.channelId != request.auth.uid\n    && id == request.resource.data.channelId + '_' + request.auth.uid;
+    && request.resource.data.channelId is string && request.resource.data.channelId != request.auth.uid
+    && id == request.resource.data.channelId + '_' + request.auth.uid;
    allow delete: if signedIn() && resource.data.subscriberId == request.auth.uid;
    allow update: if false;
   }
