@@ -28,9 +28,11 @@ export default function UploadPage(){
    const channelSnap=await getDoc(doc(db,"channels",user.uid));
    if(!channelSnap.exists())throw new Error("Your channel is not ready. Sign out and sign in again.");
    const token=await user.getIdToken();
-   const signed=await fetch("/api/uploads/sign",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({fileName:file.name,contentType:file.type,size:file.size})});
-   const signedData=await signed.json();
-   if(!signed.ok)throw new Error(signedData.error||"Could not prepare the upload.");
+   const {data:signedData,error:signError}=await supabase.functions.invoke("sign-upload",{
+    body:{fileName:file.name,contentType:file.type,size:file.size},
+    headers:{Authorization:"Bearer "+token}
+   });
+   if(signError||!signedData?.path||!signedData?.token)throw new Error(signError?.message||"Could not prepare the upload. Check the Supabase Edge Function setup.");
    const {error:uploadError}=await supabase.storage.from("holstube-videos").uploadToSignedUrl(signedData.path,signedData.token,file,{contentType:file.type,upsert:false});
    if(uploadError)throw uploadError;
    const {data:publicData}=supabase.storage.from("holstube-videos").getPublicUrl(signedData.path);
