@@ -17,7 +17,7 @@ export default function UploadPage(){
   try{
    const uid=auth.currentUser.uid; const channelSnap=await getDoc(doc(db,"channels",uid));
    if(!channelSnap.exists())throw new Error("Your channel is not ready. Sign out and sign in again.");
-   const task=uploadBytesResumable(ref(storage,"videos/"+uid+"/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_")),file,{contentType:file.type});
+   const task=uploadBytesResumable(ref(storage,"videos/"+uid+"/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_")),file,{contentType:file.type}); taskRef.current=task;
    const url=await new Promise<string>((resolve,reject)=>{task.on("state_changed",s=>setProgress(Math.round(s.bytesTransferred/s.totalBytes*100)),reject,async()=>resolve(await getDownloadURL(task.snapshot.ref)));});
    const video=await addDoc(collection(db,"videos"),{ownerId:uid,channelId:uid,channelName:channelSnap.data().name,title:title.trim(),description:description.trim(),videoURL:url,thumbnailURL:null,durationSeconds:0,visibility,tags:[],viewCount:0,publishedAt:serverTimestamp(),createdAt:serverTimestamp()});
    location.assign("/watch/"+video.id);
