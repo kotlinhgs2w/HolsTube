@@ -44,3 +44,32 @@ Never commit Firebase Admin service-account JSON, private keys, signing keystore
 ## Status
 
 This is the initial project foundation, not a finished production video-hosting service. Upload processing, transcoding/HLS, abuse prevention, push delivery, and production moderation require additional backend work and deployment configuration.
+
+
+## Implemented routes
+
+- `/` — public video catalog, search, category chips, responsive layout and theme toggle.
+- `/auth` — email/password registration and sign-in, Google popup, email verification and password reset.
+- `/upload` — resumable MP4/WebM upload to Firebase Storage with progress and public/unlisted/private visibility.
+- `/watch/[id]` — HTML5 playback, live comments, reactions and share action.
+- `/channel/[id]` — public channel profile, published videos and subscribe/unsubscribe.
+- `/shorts` — vertical video browsing view.
+- `/subscriptions`, `/history`, `/liked`, `/playlists`, `/notifications`, `/settings`.
+
+## Required GitHub Actions secrets
+
+Set these in **Settings → Secrets and variables → Actions**:
+
+- `NEXT_PUBLIC_FIREBASE_API_KEY`
+- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
+- `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
+- `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
+- `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
+- `NEXT_PUBLIC_FIREBASE_APP_ID`
+- `HOLSTUBE_SERVER_URL` — HTTPS URL of the deployed Next.js app for the Android WebView.
+
+The Android workflow produces a debug APK artifact. A production app needs a signed release keystore, release signing secrets, and a deployed HTTPS backend. Firebase client keys are public app configuration; protect data with the deployed Rules, App Check and trusted server-side operations.
+
+## Current implementation limits
+
+This repository is an actively developed foundation, not yet a production-scale YouTube replacement. Video transcoding/HLS, server-verified view counting, comment replies and comment reactions, push notifications, channel editing UI, full playlist management, moderation/report workflows, robust upload cancellation/resume UI, and production abuse prevention still require implementation. Client-side view counts are intentionally not writable under Firestore Rules.
