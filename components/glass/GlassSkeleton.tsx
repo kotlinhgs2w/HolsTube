@@ -1,0 +1,1 @@
+export function GlassSkeleton({width="100%",height=18}:{width?:string|number;height?:string|number}){return <div aria-hidden="true" className="glass-skeleton" style={{width,height,borderRadius:12}}/>;}
