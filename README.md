@@ -73,3 +73,21 @@ The Android workflow produces a debug APK artifact. A production app needs a sig
 ## Current implementation limits
 
 This repository is an actively developed foundation, not yet a production-scale YouTube replacement. Video transcoding/HLS, server-verified view counting, comment replies and comment reactions, push notifications, channel editing UI, full playlist management, moderation/report workflows, robust upload cancellation/resume UI, and production abuse prevention still require implementation. Client-side view counts are intentionally not writable under Firestore Rules.
+
+
+## Trusted server operations
+
+- `POST /api/views` verifies a Firebase ID token with Firebase Admin and increments a video's view count transactionally at most once per signed-in user/video pair.
+- `GET /api/health` reports basic application and client Firebase configuration status.
+- The Admin API requires `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL` and `FIREBASE_PRIVATE_KEY` in the hosting environment. Keep the private key server-only.
+
+## Deploy Firebase configuration
+
+Install the Firebase CLI, authenticate with an account that owns the Firebase project, select your project, then deploy the rules and indexes:
+
+```bash
+firebase use --add
+firebase deploy --only firestore:rules,firestore:indexes,storage
+```
+
+Before public launch, enable Firebase App Check, configure authorized domains and Google OAuth, set strict Storage quotas, and review the security rules against the final data model.
