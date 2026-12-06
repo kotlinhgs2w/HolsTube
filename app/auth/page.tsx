@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { createUserWithEmailAndPassword, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, updateProfile } from "firebase/auth";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, updateProfile, type User } from "firebase/auth";
 import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import { ArrowLeft, Mail, ShieldCheck } from "lucide-react";
 import Link from "next/link";
@@ -10,7 +10,7 @@ export default function AuthPage(){
  const [mode,setMode]=useState<"login"|"register">("login");
  const [name,setName]=useState(""); const [email,setEmail]=useState(""); const [password,setPassword]=useState("");
  const [error,setError]=useState(""); const [busy,setBusy]=useState(false);
- async function finish(user:NonNullable<typeof auth> extends never?never:import("firebase/auth").User){
+ async function finish(user:User){
    if(!db)return;
    await setDoc(doc(db,"users",user.uid),{displayName:user.displayName||name||"HolsTube creator",photoURL:user.photoURL||null,createdAt:serverTimestamp(),settings:{theme:"system",autoplay:true}},{merge:true});
    await setDoc(doc(db,"channels",user.uid),{ownerId:user.uid,name:user.displayName||name||"My channel",description:"",avatarURL:user.photoURL||null,bannerURL:null,subscriberCount:0,createdAt:serverTimestamp()},{merge:true});
