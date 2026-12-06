@@ -44,8 +44,8 @@ jobs:
         run: npx cap sync android
       - name: Install HolsTube Android launcher icon
         run: |
-          mkdir -p android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/drawable android/app/src/main/res/values
-          cp android-resources/mipmap-anydpi-v26/*.xml android/app/src/main/res/mipmap-anydpi-v26/
+          mkdir -p android/app/src/main/res/mipmap-anydpi android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/drawable android/app/src/main/res/values
+          cp android-resources/mipmap-anydpi/*.xml android/app/src/main/res/mipmap-anydpi/\n          cp android-resources/mipmap-anydpi-v26/*.xml android/app/src/main/res/mipmap-anydpi-v26/
           cp android-resources/drawable/*.xml android/app/src/main/res/drawable/
           cp android-resources/values/*.xml android/app/src/main/res/values/
       - name: Set up Java
