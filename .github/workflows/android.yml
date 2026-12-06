@@ -33,9 +33,10 @@ jobs:
           NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_FIREBASE_API_KEY }}
           NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ secrets.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN }}
           NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
-          NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ secrets.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET }}
           NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID }}
           NEXT_PUBLIC_FIREBASE_APP_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_APP_ID }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
       - name: Configure Capacitor server URL
         run: echo "HOLSTUBE_SERVER_URL=${{ secrets.HOLSTUBE_SERVER_URL }}" >> $GITHUB_ENV
       - name: Add Android platform
@@ -45,7 +46,8 @@ jobs:
       - name: Install HolsTube Android launcher icon
         run: |
           mkdir -p android/app/src/main/res/mipmap-anydpi android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/drawable android/app/src/main/res/values
-          cp android-resources/mipmap-anydpi/*.xml android/app/src/main/res/mipmap-anydpi/\n          cp android-resources/mipmap-anydpi-v26/*.xml android/app/src/main/res/mipmap-anydpi-v26/
+          cp android-resources/mipmap-anydpi/*.xml android/app/src/main/res/mipmap-anydpi/
+          cp android-resources/mipmap-anydpi-v26/*.xml android/app/src/main/res/mipmap-anydpi-v26/
           cp android-resources/drawable/*.xml android/app/src/main/res/drawable/
           cp android-resources/values/*.xml android/app/src/main/res/values/
       - name: Set up Java
