@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "./providers";
+import { SplashScreen } from "@/components/splash/SplashScreen";
 
 export const metadata: Metadata = {
   title: "HolsTube — Watch what moves you",
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#08060F", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning><body><Providers>{children}</Providers></body></html>;
+  return <html lang="en" suppressHydrationWarning><body><Providers><SplashScreen />{children}</Providers></body></html>;
 }
