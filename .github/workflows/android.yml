@@ -39,6 +39,15 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
       - name: Configure Capacitor server URL
         run: echo "HOLSTUBE_SERVER_URL=${{ secrets.HOLSTUBE_SERVER_URL }}" >> $GITHUB_ENV
+      - name: Require deployed HTTPS website
+        run: |
+          if [ -z "$HOLSTUBE_SERVER_URL" ]; then
+            echo "::error::Set the HOLSTUBE_SERVER_URL GitHub Actions secret to the deployed Vercel HTTPS URL before building the APK."
+            exit 1
+          fi
+          case "$HOLSTUBE_SERVER_URL" in https://*) ;; *) echo "::error::HOLSTUBE_SERVER_URL must start with https://"; exit 1 ;; esac
+        env:
+          HOLSTUBE_SERVER_URL: ${{ secrets.HOLSTUBE_SERVER_URL }}
       - name: Add Android platform
         run: npx cap add android
       - name: Sync Capacitor
