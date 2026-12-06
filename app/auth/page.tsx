@@ -13,7 +13,7 @@ export default function AuthPage(){
  async function finish(user:User){
    if(!db)return;
    await setDoc(doc(db,"users",user.uid),{displayName:user.displayName||name||"HolsTube creator",photoURL:user.photoURL||null,createdAt:serverTimestamp(),settings:{theme:"system",autoplay:true}},{merge:true});
-   await setDoc(doc(db,"channels",user.uid),{ownerId:user.uid,name:user.displayName||name||"My channel",description:"",avatarURL:user.photoURL||null,bannerURL:null,subscriberCount:0,createdAt:serverTimestamp()},{merge:true});
+   await setDoc(doc(db,"channels",user.uid),{ownerId:user.uid,name:user.displayName||name||"My channel",description:"",avatarURL:user.photoURL||null,bannerURL:null,subscriberCount:0,visibility:"public",createdAt:serverTimestamp()},{merge:true});
    location.assign("/");
  }
  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{
