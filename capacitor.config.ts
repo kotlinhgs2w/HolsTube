@@ -2,7 +2,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 const config: CapacitorConfig = {
   appId: "com.holstube.app",
   appName: "HolsTube",
-  webDir: "out",
+  webDir: "capacitor-web",
   server: {
     // Set HOLSTUBE_SERVER_URL for a hosted Next.js deployment. Next.js server
     // features cannot run from a static Capacitor asset directory.
