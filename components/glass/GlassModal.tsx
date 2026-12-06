@@ -1,0 +1,3 @@
+"use client";
+import { useEffect } from "react";
+export function GlassModal({open,onClose,children}:{open:boolean;onClose:()=>void;children:React.ReactNode}){useEffect(()=>{if(!open)return;const key=(e:KeyboardEvent)=>{if(e.key==="Escape")onClose();};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);},[open,onClose]);if(!open)return null;return <div role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}} style={{position:"fixed",inset:0,zIndex:100,display:"grid",placeItems:"center",padding:20,background:"rgba(0,0,0,.55)"}}><section role="dialog" aria-modal="true" className="glass" style={{width:"min(560px,100%)",padding:24,borderRadius:22}}>{children}</section></div>}
