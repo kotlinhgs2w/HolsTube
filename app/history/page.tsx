@@ -60,7 +60,8 @@ export default function HistoryPage() {
         setLocalItems([]);
       }
       if (db && user) {
-        await Promise.all(items.map((item) => deleteDoc(doc(db, "watchHistory", item.id))));
+        const firestore = db;
+        await Promise.all(items.map((item) => deleteDoc(doc(firestore, "watchHistory", item.id))));
       }
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not clear history.");
@@ -69,7 +70,7 @@ export default function HistoryPage() {
     }
   }
 
-  const visibleItems = user ? items : localItems.map((videoId) => ({ id: videoId, videoId }));
+  const visibleItems: HistoryItem[] = user ? items : localItems.map((videoId) => ({ id: videoId, videoId }));
 
   return (
     <main className="shell" style={{ paddingTop: 30, maxWidth: 900 }}>
