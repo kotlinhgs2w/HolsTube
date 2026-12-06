@@ -7,6 +7,10 @@ on:
     paths:
       - "app/**"
       - "components/**"
+      - "lib/**"
+      - "types/**"
+      - "android-resources/**"
+      - "capacitor-web/**"
       - "public/**"
       - "package.json"
       - "capacitor.config.ts"
